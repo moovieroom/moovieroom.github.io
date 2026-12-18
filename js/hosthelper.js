@@ -234,7 +234,7 @@ async function dateSave() {
     saveStatus.innerText = 'Saving your event...';
     headers.append("Content-Type", "application/json");
 
-    const response = await fetch("https://eomucd6ns5g856v.m.pipedream.net", {
+    const response = await fetch("https://app.windmill.dev/api/r/automations-moovie-room/host-helper", {
         method: 'POST',
         body: new URLSearchParams({
         "date": dateVal,
