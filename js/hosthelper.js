@@ -136,7 +136,7 @@ function eventRelDate(date, backup) {
   return backup
 }
 
-function makePost(event) {
+function makePost() {
   event.preventDefault();
   let evTitle = eventTitle.value;
   let dateVal = new Date(dateSelect.value + 'T' + timeSelect.value);
@@ -174,7 +174,7 @@ function makePost(event) {
   }
 }
 
-function copyText(event) {
+function copyText() {
   event.preventDefault();
   postCopy.select();
   postCopy.setSelectionRange(0, 99999); // For mobile devices
@@ -194,7 +194,7 @@ function readyButtons() {
   saveCancel.removeAttribute('disabled');
 }
 
-async function dateSave(event) {
+async function dateSave() {
     event.preventDefault();
     let dateVal = dateSelect.value;
     let saveTitle = eventTitle.value;
@@ -228,7 +228,7 @@ async function dateSave(event) {
         }
     })
     const saveResponse = await response.json();
-
+    console.log(saveResponse);
     if (saveResponse.success == 'page') {
         saveStatus.innerText = 'Saved! All you have to do now is post your announcement and host your event!';
         saveEvent.innerText = 'saved!';
