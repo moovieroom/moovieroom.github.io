@@ -248,7 +248,7 @@ toggleHelper.addEventListener('click', function () {
   postHelper.scrollIntoView();
 });
 
-function onFormSubmit(event) {
+function onFormSubmit() {
 	event.preventDefault();
 	entryForm.checkValidity();
     if (entryForm.checkValidity() == true) {
