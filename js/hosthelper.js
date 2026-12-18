@@ -127,6 +127,31 @@ otherOption.addEventListener('change', function() {
   };
 });
 
+async function dateFind() {
+  event.preventDefault();
+  let dateVal = dateSelect.value;
+  eventTextarea.innerText = 'Searching for events...';
+  checkCal.setAttribute('disabled','');
+  headers.append("Content-Type", "application/json");
+
+  const response = await fetch("https://eo1g5ocfjmiaypn.m.pipedream.net", {
+    method: 'POST',
+    body: new URLSearchParams({
+      "date": dateVal
+    })
+  })
+  const eventFound = await response.json();
+  if (eventFound.event == 'undefined') {
+    eventTextarea.innerText = 'There are no events scheduled on your chosen day. Please double-check the moovie thread to make sure!';
+    dateEvent.value = dateSelect.value;
+    checkCal.removeAttribute('disabled');
+    toggleHelper.classList.toggle('collapsed');
+  } else {
+    eventTextarea.innerText = 'Someone has scheduled the event [' + eventFound.event + '] on your chosen day.';
+    checkCal.removeAttribute('disabled');
+  }
+}
+
 function eventRelDate(date, backup) {
   const today = moment().endOf('day')
   const tomorrow = moment().add(1, 'day').endOf('day')
@@ -209,7 +234,7 @@ async function dateSave() {
     saveStatus.innerText = 'Saving your event...';
     headers.append("Content-Type", "application/json");
 
-    const response = await fetch("https://app.windmill.dev/api/r/automations-moovie-room/host-helper", {
+    const response = await fetch("https://eomucd6ns5g856v.m.pipedream.net", {
         method: 'POST',
         body: new URLSearchParams({
         "date": dateVal,
@@ -243,12 +268,12 @@ async function dateSave() {
     }
 }
 
-toggleHelper.addEventListener('click', function () {
+toggleHelper.addEventListener('click', function (event) {
   postHelper.classList.toggle('collapsed');
   postHelper.scrollIntoView();
 });
 
-function onFormSubmit() {
+function onFormSubmit(event) {
 	event.preventDefault();
 	entryForm.checkValidity();
     if (entryForm.checkValidity() == true) {
