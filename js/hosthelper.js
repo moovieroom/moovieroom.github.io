@@ -127,14 +127,14 @@ otherOption.addEventListener('change', function() {
   };
 });
 
-async function dateFind() {
+/*async function dateFind() {
   event.preventDefault();
   let dateVal = dateSelect.value;
   eventTextarea.innerText = 'Searching for events...';
   checkCal.setAttribute('disabled','');
   headers.append("Content-Type", "application/json");
 
-  const response = await fetch("https://eo1g5ocfjmiaypn.m.pipedream.net", {
+  const response = await fetch("https://app.windmill.dev/api/r/automations-moovie-room/check-calendar", {
     method: 'POST',
     body: new URLSearchParams({
       "date": dateVal
@@ -150,7 +150,7 @@ async function dateFind() {
     eventTextarea.innerText = 'Someone has scheduled the event [' + eventFound.event + '] on your chosen day.';
     checkCal.removeAttribute('disabled');
   }
-}
+}*/
 
 function eventRelDate(date, backup) {
   const today = moment().endOf('day')
@@ -234,7 +234,7 @@ async function dateSave() {
     saveStatus.innerText = 'Saving your event...';
     headers.append("Content-Type", "application/json");
 
-    const response = await fetch("https://eomucd6ns5g856v.m.pipedream.net", {
+    const response = await fetch("https://app.windmill.dev/api/r/automations-moovie-room/host-helper", {
         method: 'POST',
         body: new URLSearchParams({
         "date": dateVal,
