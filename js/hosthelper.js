@@ -253,8 +253,7 @@ async function dateSave() {
         }
     })
     const saveResponse = await response.json();
-    console.log(saveResponse);
-    if (saveResponse.success == 'page') {
+    if (saveResponse.status == 201) {
         saveStatus.innerText = 'Saved! All you have to do now is post your announcement and host your event!';
         saveEvent.innerText = 'saved!';
         saveCancel.innerText = 'close';
@@ -267,11 +266,6 @@ async function dateSave() {
         saveCancel.removeAttribute('disabled');
     }
 }
-
-toggleHelper.addEventListener('click', function (event) {
-  postHelper.classList.toggle('collapsed');
-  postHelper.scrollIntoView();
-});
 
 function onFormSubmit(event) {
 	event.preventDefault();
