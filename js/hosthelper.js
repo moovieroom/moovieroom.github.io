@@ -127,31 +127,6 @@ otherOption.addEventListener('change', function() {
   };
 });
 
-async function dateFind() {
-  event.preventDefault();
-  let dateVal = dateSelect.value;
-  eventTextarea.innerText = 'Searching for events...';
-  checkCal.setAttribute('disabled','');
-  headers.append("Content-Type", "application/json");
-
-  const response = await fetch("https://eo1g5ocfjmiaypn.m.pipedream.net", {
-    method: 'POST',
-    body: new URLSearchParams({
-      "date": dateVal
-    })
-  })
-  const eventFound = await response.json();
-  if (eventFound.event == 'undefined') {
-    eventTextarea.innerText = 'There are no events scheduled on your chosen day. Please double-check the moovie thread to make sure!';
-    dateEvent.value = dateSelect.value;
-    checkCal.removeAttribute('disabled');
-    toggleHelper.classList.toggle('collapsed');
-  } else {
-    eventTextarea.innerText = 'Someone has scheduled the event [' + eventFound.event + '] on your chosen day.';
-    checkCal.removeAttribute('disabled');
-  }
-}
-
 function eventRelDate(date, backup) {
   const today = moment().endOf('day')
   const tomorrow = moment().add(1, 'day').endOf('day')
@@ -161,7 +136,7 @@ function eventRelDate(date, backup) {
   return backup
 }
 
-function makePost() {
+function makePost(event) {
   event.preventDefault();
   let evTitle = eventTitle.value;
   let dateVal = new Date(dateSelect.value + 'T' + timeSelect.value);
@@ -199,7 +174,7 @@ function makePost() {
   }
 }
 
-function copyText() {
+function copyText(event) {
   event.preventDefault();
   postCopy.select();
   postCopy.setSelectionRange(0, 99999); // For mobile devices
@@ -219,7 +194,7 @@ function readyButtons() {
   saveCancel.removeAttribute('disabled');
 }
 
-async function dateSave() {
+async function dateSave(event) {
     event.preventDefault();
     let dateVal = dateSelect.value;
     let saveTitle = eventTitle.value;
@@ -253,7 +228,7 @@ async function dateSave() {
         }
     })
     const saveResponse = await response.json();
-    console.log(saveResponse);
+
     if (saveResponse.success == 'page') {
         saveStatus.innerText = 'Saved! All you have to do now is post your announcement and host your event!';
         saveEvent.innerText = 'saved!';
@@ -268,7 +243,7 @@ async function dateSave() {
     }
 }
 
-toggleHelper.addEventListener('click', function (event) {
+toggleHelper.addEventListener('click', function () {
   postHelper.classList.toggle('collapsed');
   postHelper.scrollIntoView();
 });
