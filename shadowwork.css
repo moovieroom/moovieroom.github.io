@@ -44,6 +44,11 @@ mark {
     font-size: 1.4rem;
 }
 
+iframe {
+    overflow: hidden;
+    pointer-events:none;
+}
+
 .section {
     background: rgba(0,0,0,.5);
     color: #DFF2D8;
